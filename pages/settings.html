@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reken Avontuur - Instellingen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gradient py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <!-- Header with back button -->
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <a href="../index.html" class="btn btn-back shadow-sm" aria-label="Ga terug naar startpagina">
+                        <span class="fs-5">← Terug</span>
+                    </a>
+                    <h2 class="mb-0 flex-grow-1 text-center" id="exerciseTitle">Instellingen</h2>
+                    <div aria-hidden="true"></div>
+                </div>
+
+                <!-- Settings Card -->
+                <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5">
+                    <h3 class="text-primary fw-bold mb-4 text-center">⚙️ Jouw Instellingen</h3>
+
+                    <form id="settingsForm">
+                        <!-- Min Value -->
+                        <div class="mb-4">
+                            <label for="minValue" class="form-label fw-bold fs-5 text-secondary">
+                                🔹 Van welk getal wil je beginnen?
+                            </label>
+                            <input 
+                                type="number" 
+                                id="minValue" 
+                                class="form-control form-control-lg" 
+                                min="1" 
+                                value="1"
+                                required
+                            >
+                            <small class="text-muted d-block mt-2">Het kleinste getal in je oefeningen</small>
+                        </div>
+
+                        <!-- Max Value -->
+                        <div class="mb-4">
+                            <label for="maxValue" class="form-label fw-bold fs-5 text-secondary">
+                                🔹 Tot welk getal mag het gaan?
+                            </label>
+                            <input 
+                                type="number" 
+                                id="maxValue" 
+                                class="form-control form-control-lg" 
+                                min="1" 
+                                value="20"
+                                required
+                            >
+                            <small class="text-muted d-block mt-2">Het grootste getal in je oefeningen</small>
+                        </div>
+
+                        <!-- Count -->
+                        <div class="mb-5">
+                            <label for="countValue" class="form-label fw-bold fs-5 text-secondary">
+                                🔹 Hoeveel oefeningen wil je doen?
+                            </label>
+                            <input 
+                                type="number" 
+                                id="countValue" 
+                                class="form-control form-control-lg" 
+                                min="5" 
+                                max="50" 
+                                value="10"
+                                required
+                            >
+                            <small class="text-muted d-block mt-2">Je kunt 5 tot 50 oefeningen kiezen</small>
+                        </div>
+
+                        <!-- Start Button -->
+                        <button type="submit" class="btn btn-success btn-lg w-100 fw-bold py-3 rounded-pill">
+                            ▶️ Start Oefenen!
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Box -->
+                <div class="alert alert-info mt-4 rounded-3 border-0" role="alert">
+                    <div class="fw-bold mb-2">💡 Tip:</div>
+                    <small>Begin met makkelijke oefeningen en verhoog geleidelijk de moeilijkheid!</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/settings.js"></script>
+</body>
+</html>

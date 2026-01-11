@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reken Avontuur - Resultaten</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gradient py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold mb-3">🎉 Goed Gedaan!</h1>
+                    <p class="lead text-secondary">Hier zijn je resultaten:</p>
+                </div>
+
+                <!-- Score Cards -->
+                <div class="row g-3 mb-5">
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="card score-card h-100 shadow-lg border-0 rounded-4 text-center p-4">
+                            <div class="fs-1 mb-2">📊</div>
+                            <h3 id="scorePercentage" class="display-6 fw-bold text-primary">85%</h3>
+                            <p class="text-secondary">Percentage</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="card score-card h-100 shadow-lg border-0 rounded-4 text-center p-4">
+                            <div class="fs-1 mb-2">✓</div>
+                            <h3 id="scoreCorrect" class="display-6 fw-bold text-success">8/10</h3>
+                            <p class="text-secondary">Correct</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="card score-card h-100 shadow-lg border-0 rounded-4 text-center p-4">
+                            <div class="fs-1 mb-2">⏱️</div>
+                            <h3 id="scoreTime" class="display-6 fw-bold text-info">45s</h3>
+                            <p class="text-secondary">Gemiddeld</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback -->
+                <div class="card shadow-lg border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary fw-bold mb-3">💭 Feedback</h5>
+                        <p id="feedbackText" class="card-text fs-5 mb-0">Je hebt goed geprobeerd!</p>
+                    </div>
+                </div>
+
+                <!-- Answers List -->
+                <div class="card shadow-lg border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary fw-bold mb-3">📋 Jouw Antwoorden</h5>
+                        <div id="answersList" class="answers-list">
+                            <!-- Answers will be added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercise Summary Stats -->
+                <div class="card shadow-lg border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary fw-bold mb-4">📊 Samenvatting per Oefensoort</h5>
+                        <div id="exerciseSummary" class="row g-3">
+                            <!-- Summary per exercise type will be added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <button class="btn btn-primary btn-lg w-100 fw-bold rounded-pill py-3" onclick="goHome()">
+                            🏠 Home
+                        </button>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <button class="btn btn-success btn-lg w-100 fw-bold rounded-pill py-3" onclick="goHome()">
+                            🔄 Opnieuw
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/results.js"></script>
+</body>
+</html>

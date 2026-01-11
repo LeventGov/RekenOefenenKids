@@ -1,0 +1,398 @@
+﻿/* ==================== MODERN CHILD-FRIENDLY DESIGN ==================== */
+
+:root {
+    --primary: #ff6b35;
+    --secondary: #004e89;
+    --success: #1dd1a1;
+    --danger: #ee5a6f;
+    --warning: #ffd93d;
+    --info: #6c5ce7;
+    --light: #f8f9fa;
+    --dark: #2d3436;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Forceer font overal */
+* {
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif !important;
+}
+
+body {
+    background: linear-gradient(135deg, #ff6b35 0%, #ffd93d 50%, #00d4ff 100%);
+    min-height: 100vh;
+    color: #2d3436;
+    padding-bottom: 2rem;
+}
+
+/* FIX 1: Geen container override, Bootstrap doet het zelf */
+.bg-gradient {
+    background: linear-gradient(135deg, #ff6b35 0%, #ffd93d 50%, #00d4ff 100%) !important;
+}
+
+/* ==================== CARDS ==================== */
+
+.card {
+    border: none !important;
+    border-radius: 24px !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: var(--shadow-md) !important;
+    backdrop-filter: blur(10px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none !important;
+    color: white;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 1.5rem !important;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .card-body { padding: 2.5rem; }
+}
+
+/* ==================== EXERCISE CARDS ==================== */
+
+.exercise-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    height: 100%;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.exercise-card:nth-child(1) { background: linear-gradient(135deg, #ff6b35, #ff8c42); }
+.exercise-card:nth-child(2) { background: linear-gradient(135deg, #004e89, #0077b6); }
+.exercise-card:nth-child(3) { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.exercise-card:nth-child(4) { background: linear-gradient(135deg, #00d4ff, #00b4d8); }
+.exercise-card:nth-child(5) { background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+
+.exercise-card:hover { transform: translateY(-5px); }
+.exercise-card:active { transform: scale(0.98); }
+
+.exercise-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.exercise-card h5 { font-weight: 700; font-size: 1.2rem; margin: 0; }
+.exercise-card small { color: white !important; opacity: 0.95; font-weight: 500; display: block; margin-top: 0.5rem; font-size: 0.9rem; }
+
+/* ==================== BUTTONS & INPUTS ==================== */
+
+.btn {
+    border-radius: 16px !important;
+    font-weight: 600;
+    border: none !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-back {
+    background: #ffffff !important;
+    color: #0f2d52 !important;
+    border: 2px solid rgba(0,0,0,0.06) !important;
+    border-radius: 999px !important;
+    padding: 0.55rem 1.1rem !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-back:hover {
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transform: translateY(-1px);
+}
+
+.btn-lg { padding: 0.8rem 1.5rem !important; font-size: 1.1rem !important; }
+
+.exit-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #ee5a6f, #ff6b35) !important;
+    color: #fff !important;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-control {
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 16px !important;
+    padding: 0.8rem 1rem;
+    font-size: 1.1rem;
+}
+.form-control:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* ==================== EXERCISE DISPLAY ==================== */
+
+.exercise-display {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #ffffff 0%, #e3f7ff 100%);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.visual-container { width: 100%; display: flex; justify-content: center; flex-direction: column; align-items: center; }
+.visual-container.hidden { display: none !important; }
+
+/* SVG Splits Styling */
+.split-circle {
+    fill: #004e89;
+    stroke: none;
+}
+
+.split-input {
+    fill: #ff6b35;
+    stroke: none;
+}
+
+.split-text {
+    font-size: 28px;
+    font-weight: bold;
+    fill: #ffffff;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.split-line {
+    stroke: #004e89;
+    stroke-width: 2;
+}
+
+.split-equation {
+    font-size: 1.2rem;
+    color: #0f2d52;
+    font-weight: 600;
+}
+
+.splits-svg {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    display: block;
+}
+
+.equation-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.eq-number, .answer-box {
+    background: linear-gradient(135deg, #00d4ff, #6c5ce7);
+    color: white;
+    padding: clamp(0.8rem, 2vw, 1.5rem);
+    border-radius: 12px;
+    min-width: 50px;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.answer-box { background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+
+.eq-operator, .eq-symbol {
+    color: #ff6b35;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: bold;
+    margin: 0 0.2rem;
+}
+
+/* ==================== KEYPAD ==================== */
+
+.keypad-grid { width: 100%; }
+
+.key-btn {
+    background: white;
+    border: 2px solid #f0f0f0;
+    border-radius: 16px;
+    color: #004e89;
+    font-weight: 800;
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 1rem 0;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #e0e0e0;
+    transition: all 0.1s;
+    margin-bottom: 8px;
+}
+
+.key-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.keypad-grid .col-4:nth-child(3n+1) .key-btn { color: #ff6b35; }
+.keypad-grid .col-4:nth-child(3n+2) .key-btn { color: #00d4ff; }
+.keypad-grid .col-4:nth-child(3n+3) .key-btn { color: #6c5ce7; }
+
+.key-delete { background: #ff6b35 !important; color: white !important; border-color: #e05020 !important; box-shadow: 0 4px 0 #d04010 !important; }
+.key-submit { background: #1dd1a1 !important; color: white !important; border-color: #10ac84 !important; box-shadow: 0 4px 0 #0d8a6a !important; }
+
+/* ==================== ALERTS & OVERLAYS ==================== */
+
+#errorOverlay, #exitOverlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 9999 !important;
+    background: rgba(0,0,0,0.8) !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+#errorOverlay.hidden, #exitOverlay.hidden {
+    display: none !important;
+}
+
+.answer-highlight {
+    background: rgba(255,255,255,0.2);
+    padding: 0 5px;
+    border-radius: 4px;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+
+/* ==================== PROGRESS BAR ==================== */
+
+.progress {
+    background: #e0e0e0 !important;
+    border-radius: 16px !important;
+    height: 24px !important;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #1dd1a1 0%, #10ac84 100%) !important;
+    transition: width 0.4s ease;
+}
+
+/* ==================== BADGES & LABELS ==================== */
+
+.badge {
+    border-radius: 12px !important;
+    padding: 0.5rem 1rem !important;
+    font-weight: 700 !important;
+}
+
+.badge.bg-primary { background: linear-gradient(135deg, #ff6b35, #ff8c42) !important; }
+.badge.bg-info { background: linear-gradient(135deg, #00d4ff, #00b4d8) !important; }
+
+/* ==================== RESULT PAGE STYLES ==================== */
+
+.score-card { text-align: center; padding: 1.5rem; }
+.score-value { font-size: 3rem; font-weight: 800; color: #ff6b35; line-height: 1; }
+
+.answers-list { max-height: 400px; overflow-y: auto; padding: 0; }
+
+.answer-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-left: 4px solid #e0e0e0;
+    transition: all 0.2s;
+}
+
+.answer-item.correct { 
+    border-left-color: #1dd1a1; 
+    background: linear-gradient(90deg, rgba(29,209,161,0.08) 0%, white 100%); 
+}
+
+.answer-item.wrong { 
+    border-left-color: #ee5a6f; 
+    background: linear-gradient(90deg, rgba(238,90,111,0.08) 0%, white 100%); 
+}
+
+.answer-item .fw-bold {
+    color: #0f2d52;
+    font-size: 0.95rem;
+}
+
+.answer-item .small {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.answer-status { 
+    font-size: 1.5rem; 
+    margin-left: 0.5rem;
+    min-width: 2rem;
+    text-align: center;
+}
+
+/* ==================== ERROR CARD & EXIT CARD ==================== */
+
+.error-card, .exit-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 10000;
+}
+
+.error-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* ==================== TEXT UTILITIES ==================== */
+
+.text-primary { color: #0f2d52 !important; }
+.text-secondary { color: #1b365d !important; }
+.text-success { color: #1dd1a1 !important; }
+.text-danger { color: #ee5a6f !important; }
+.text-info { color: #6c5ce7 !important; }
+.text-muted { color: #95a5a6 !important; }
+
+/* ==================== TYPOGRAPHY HELPERS ==================== */
+
+.display-4 { font-size: 3rem !important; font-weight: 800 !important; }
+.display-5 { font-size: 2.5rem !important; font-weight: 800 !important; }
+.display-6 { font-size: 2rem !important; font-weight: 800 !important; }
+
+.lead { font-size: 1.15rem !important; opacity: 0.9; }
+
+.fw-bold { font-weight: 700 !important; }
+.fw-bolder { font-weight: 800 !important; }
