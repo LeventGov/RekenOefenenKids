@@ -1,4 +1,6 @@
 let results = {};
+const cheersSound = new Audio('../assets/sounds/cheers.mp3');
+cheersSound.preload = 'auto';
 
 document.addEventListener('DOMContentLoaded', function() {
     loadResults();
@@ -28,6 +30,11 @@ function displayResults() {
     
     const feedbackText = generateFeedback(percentage, correct, total);
     document.getElementById('feedbackText').innerText = feedbackText;
+
+    if (percentage >= 60) {
+        cheersSound.currentTime = 0;
+        cheersSound.play().catch(() => {});
+    }
     
     const answersList = document.getElementById('answersList');
     answersList.innerHTML = '';
@@ -67,6 +74,8 @@ function displayExerciseSummary(answers) {
     const summaryDiv = document.getElementById('exerciseSummary');
     summaryDiv.innerHTML = '';
     
+    const grouped = {};
+
     // Group answers by specific number/value being practiced
     answers.forEach(answer => {
         const type = answer.exercise.type;

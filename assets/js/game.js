@@ -6,11 +6,21 @@ let currentAnswer = '';
 let startTime = 0;
 let exerciseTimes = [];
 
-document.addEventListener('DOMContentLoaded', function() {
+const correctSound = new Audio('../assets/sounds/correct-sound.mp3');
+const wrongSound = new Audio('../assets/sounds/wrong-sound.mp3');
+correctSound.preload = 'auto';
+wrongSound.preload = 'auto';
+
+document.addEventListener('DOMContentLoaded', () => {
     loadSettings();
     generateExercises();
     displayExercise();
     startTime = Date.now();
+
+    if (window.__bgMusic) {
+        window.__bgMusic.ensurePlaying();
+        updateMusicButton();
+    }
 });
 
 function loadSettings() {
@@ -28,8 +38,8 @@ function generateExercises() {
 
     for (let i = 0; i < count; i++) {
         let exercise = {};
-        
-        switch(type) {
+
+        switch (type) {
             case 'splits':
                 exercise = generateSplits(min, max);
                 break;
@@ -46,7 +56,7 @@ function generateExercises() {
                 exercise = generateDivide(min, max);
                 break;
         }
-        
+
         exercises.push(exercise);
     }
 }
@@ -55,7 +65,7 @@ function generateSplits(min, max) {
     const total = Math.floor(Math.random() * (max - min + 1)) + min;
     const part1 = Math.floor(Math.random() * (total + 1));
     const part2 = total - part1;
-    
+
     return {
         type: 'splits',
         total: total,
@@ -66,12 +76,13 @@ function generateSplits(min, max) {
 }
 
 function generatePlus(min, max) {
-    let num1, num2;
+    let num1;
+    let num2;
     do {
         num1 = Math.floor(Math.random() * (max - min + 1)) + min;
         num2 = Math.floor(Math.random() * (max - min + 1)) + min;
     } while (num1 + num2 > max);
-    
+
     return {
         type: 'plus',
         num1: num1,
@@ -84,7 +95,7 @@ function generatePlus(min, max) {
 function generateMinus(min, max) {
     const num1 = Math.floor(Math.random() * (max - min + 1)) + min;
     const num2 = Math.floor(Math.random() * (num1 + 1));
-    
+
     return {
         type: 'minus',
         num1: num1,
@@ -92,15 +103,16 @@ function generateMinus(min, max) {
         operator: '−',
         answer: num1 - num2
     };
-}let num1, num2;
+}
+
+function generateMultiply(min, max) {
+    let num1;
+    let num2;
     do {
         num1 = Math.floor(Math.random() * (max - min + 1)) + min;
         num2 = Math.floor(Math.random() * (max - min + 1)) + min;
-    } while (num1 * num2 > max)
-function generateMultiply(min, max) {
-    const num1 = Math.floor(Math.random() * (max - min + 1)) + min;
-    const num2 = Math.floor(Math.random() * (max - min + 1)) + min;
-    
+    } while (num1 * num2 > max);
+
     return {
         type: 'multiply',
         num1: num1,
@@ -108,16 +120,18 @@ function generateMultiply(min, max) {
         operator: '×',
         answer: num1 * num2
     };
-}let quotient, num2, num1;
+}
+
+function generateDivide(min, max) {
+    let quotient;
+    let num2;
+    let num1;
     do {
         quotient = Math.floor(Math.random() * (max - min + 1)) + min;
         num2 = Math.floor(Math.random() * (max - min + 1)) + min + 1;
         num1 = num2 * quotient;
-    } while (quotient > max
-function generateDivide(min, max) {
-    const num2 = Math.floor(Math.random() * (max - min + 1)) + min + 1;
-    const num1 = num2 * (Math.floor(Math.random() * (max - min + 1)) + min);
-    
+    } while (quotient > max);
+
     return {
         type: 'divide',
         num1: num1,
@@ -136,18 +150,17 @@ function displayExercise() {
     const exercise = exercises[currentExerciseIndex];
     currentAnswer = '';
     resetAnswerStyles();
-    
+
     const progress = ((currentExerciseIndex + 1) / exercises.length) * 100;
     document.getElementById('progressFill').style.width = progress + '%';
     document.getElementById('progressText').textContent = `${currentExerciseIndex + 1}/${exercises.length}`;
     document.getElementById('progressPercent').textContent = `${Math.round(progress)}%`;
-    
-    // Clear answer display
+
     const answerDisplay = document.getElementById('answerDisplay');
     if (answerDisplay) answerDisplay.textContent = '?';
-    
+
     document.getElementById('errorOverlay').classList.add('hidden');
-    
+
     if (exercise.type === 'splits') {
         displaySplits(exercise);
     } else {
@@ -158,12 +171,11 @@ function displayExercise() {
 function displaySplits(exercise) {
     document.getElementById('standardContainer').classList.add('hidden');
     document.getElementById('splitsContainer').classList.remove('hidden');
-    
+
     const svg = document.getElementById('splitsSvg');
     svg.innerHTML = '';
     document.getElementById('splitEquationText').innerHTML = `${exercise.total} − ${exercise.part1} = <span id="splitEquationAnswer" class="answer-highlight">?</span>`;
-    
-    // Draw split-schema SVG
+
     const mainCircle = createSVGElement('circle', {
         cx: '140',
         cy: '100',
@@ -171,7 +183,7 @@ function displaySplits(exercise) {
         class: 'split-circle'
     });
     svg.appendChild(mainCircle);
-    
+
     const mainText = createSVGElement('text', {
         x: '140',
         y: '100',
@@ -179,7 +191,7 @@ function displaySplits(exercise) {
     });
     mainText.textContent = exercise.total;
     svg.appendChild(mainText);
-    
+
     const leftCircle = createSVGElement('circle', {
         cx: '60',
         cy: '200',
@@ -187,7 +199,7 @@ function displaySplits(exercise) {
         class: 'split-circle'
     });
     svg.appendChild(leftCircle);
-    
+
     const leftText = createSVGElement('text', {
         x: '60',
         y: '205',
@@ -195,7 +207,7 @@ function displaySplits(exercise) {
     });
     leftText.textContent = exercise.part1;
     svg.appendChild(leftText);
-    
+
     const rightCircle = createSVGElement('circle', {
         cx: '220',
         cy: '200',
@@ -203,7 +215,7 @@ function displaySplits(exercise) {
         class: 'split-input'
     });
     svg.appendChild(rightCircle);
-    
+
     const rightText = createSVGElement('text', {
         x: '220',
         y: '205',
@@ -212,8 +224,8 @@ function displaySplits(exercise) {
     });
     rightText.textContent = '?';
     svg.appendChild(rightText);
-    
-    // Lines
+
+    const line1 = createSVGElement('line', {
         x1: '120',
         y1: '140',
         x2: '80',
@@ -221,7 +233,7 @@ function displaySplits(exercise) {
         class: 'split-line'
     });
     svg.appendChild(line1);
-    
+
     const line2 = createSVGElement('line', {
         x1: '160',
         y1: '140',
@@ -235,7 +247,7 @@ function displaySplits(exercise) {
 function displayEquation(exercise) {
     document.getElementById('splitsContainer').classList.add('hidden');
     document.getElementById('standardContainer').classList.remove('hidden');
-    
+
     document.getElementById('num1').textContent = exercise.num1;
     document.getElementById('operator').textContent = exercise.operator;
     document.getElementById('num2').textContent = exercise.num2;
@@ -255,8 +267,8 @@ function inputDigit(digit) {
         currentAnswer += digit;
         const display = document.getElementById('answerDisplay');
         if (display) display.textContent = currentAnswer || '?';
-        
-        // For splits, also update the split input
+
+        const splitInput = document.getElementById('splitInput');
         if (splitInput) splitInput.textContent = currentAnswer || '?';
     }
 }
@@ -265,28 +277,37 @@ function deleteDigit() {
     currentAnswer = currentAnswer.slice(0, -1);
     const display = document.getElementById('answerDisplay');
     if (display) display.textContent = currentAnswer || '?';
-    
-    // For splits, also update the split input
+
     const splitInput = document.getElementById('splitInput');
-    
+    if (splitInput) splitInput.textContent = currentAnswer || '?';
+}
 
 function checkAnswer() {
     const exercise = exercises[currentExerciseIndex];
     const userAnswer = currentAnswer === '' ? null : parseInt(currentAnswer, 10);
     const isCorrect = userAnswer === exercise.answer;
-    
+
+    playFeedbackSound(isCorrect);
+
     const exerciseTime = Math.round((Date.now() - startTime) / 1000);
     exerciseTimes.push(exerciseTime);
-    
+
     userAnswers.push({
         exercise: exercise,
         userAnswer: currentAnswer === '' ? '' : userAnswer,
         isCorrect: isCorrect,
         time: exerciseTime
     });
-    
-    revealCorrectAnswer(exercise, isCorrect);
-    showFeedback(exercise, userAnswer, isCorrect);
+
+    if (isCorrect) {
+        revealCorrectAnswer(exercise, isCorrect);
+        showFeedback(exercise, userAnswer, isCorrect);
+    } else {
+        setTimeout(() => {
+            revealCorrectAnswer(exercise, isCorrect);
+            showFeedback(exercise, userAnswer, isCorrect);
+        }, 1000);
+    }
 }
 
 function revealCorrectAnswer(exercise, isCorrect) {
@@ -363,7 +384,6 @@ function confirmStop() {
 }
 
 function goToResults() {
-    // Save results to sessionStorage
     const results = {
         settings: settings,
         answers: userAnswers,
@@ -387,5 +407,32 @@ function resetAnswerStyles() {
     if (splitEquationAnswer) {
         splitEquationAnswer.classList.remove('answer-correct', 'answer-wrong');
         splitEquationAnswer.textContent = '?';
+    }
+}
+
+function playFeedbackSound(isCorrect) {
+    if (isCorrect) {
+        correctSound.currentTime = 0;
+        correctSound.play().catch(() => {});
+    } else {
+        wrongSound.currentTime = 0;
+        wrongSound.play().catch(() => {});
+    }
+}
+
+function toggleMusic() {
+    if (window.__bgMusic) {
+        window.__bgMusic.toggle();
+    }
+    updateMusicButton();
+}
+
+function updateMusicButton() {
+    const btn = document.getElementById('musicToggleBtn');
+    if (!btn) return;
+    if (window.__bgMusic) {
+        btn.textContent = window.__bgMusic.isMuted() ? '🔇' : '🔊';
+    } else {
+        btn.textContent = '🔊';
     }
 }
