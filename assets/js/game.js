@@ -66,8 +66,11 @@ function generateSplits(min, max) {
 }
 
 function generatePlus(min, max) {
-    const num1 = Math.floor(Math.random() * (max - min + 1)) + min;
-    const num2 = Math.floor(Math.random() * (max - min + 1)) + min;
+    let num1, num2;
+    do {
+        num1 = Math.floor(Math.random() * (max - min + 1)) + min;
+        num2 = Math.floor(Math.random() * (max - min + 1)) + min;
+    } while (num1 + num2 > max);
     
     return {
         type: 'plus',
@@ -89,8 +92,11 @@ function generateMinus(min, max) {
         operator: '−',
         answer: num1 - num2
     };
-}
-
+}let num1, num2;
+    do {
+        num1 = Math.floor(Math.random() * (max - min + 1)) + min;
+        num2 = Math.floor(Math.random() * (max - min + 1)) + min;
+    } while (num1 * num2 > max)
 function generateMultiply(min, max) {
     const num1 = Math.floor(Math.random() * (max - min + 1)) + min;
     const num2 = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -102,8 +108,12 @@ function generateMultiply(min, max) {
         operator: '×',
         answer: num1 * num2
     };
-}
-
+}let quotient, num2, num1;
+    do {
+        quotient = Math.floor(Math.random() * (max - min + 1)) + min;
+        num2 = Math.floor(Math.random() * (max - min + 1)) + min + 1;
+        num1 = num2 * quotient;
+    } while (quotient > max
 function generateDivide(min, max) {
     const num2 = Math.floor(Math.random() * (max - min + 1)) + min + 1;
     const num1 = num2 * (Math.floor(Math.random() * (max - min + 1)) + min);
