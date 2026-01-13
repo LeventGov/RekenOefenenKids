@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('exerciseTitle').innerText = exerciseNames[selectedType];
 
-    // Set default max based on exercise type
     if (selectedType === 'multiply' || selectedType === 'divide') {
         document.getElementById('maxValue').value = 12;
         document.getElementById('minValue').value = 1;

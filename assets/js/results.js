@@ -17,22 +17,18 @@ function loadResults() {
 function displayResults() {
     const { answers, totalTime } = results;
     
-    // Calculate statistics
     const correct = answers.filter(a => a.isCorrect).length;
     const total = answers.length;
     const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
     const avgTime = total > 0 ? Math.round(totalTime / total) : 0;
     
-    // Update score displays
     document.getElementById('scorePercentage').innerText = percentage + '%';
     document.getElementById('scoreCorrect').innerText = `${correct}/${total}`;
     document.getElementById('scoreTime').innerText = avgTime + 's';
     
-    // Generate feedback
     const feedbackText = generateFeedback(percentage, correct, total);
     document.getElementById('feedbackText').innerText = feedbackText;
     
-    // Display answer list with detailed info
     const answersList = document.getElementById('answersList');
     answersList.innerHTML = '';
     
@@ -64,7 +60,6 @@ function displayResults() {
         answersList.appendChild(item);
     });
     
-    // Display summary stats per exercise type
     displayExerciseSummary(answers);
 }
 
@@ -73,7 +68,6 @@ function displayExerciseSummary(answers) {
     summaryDiv.innerHTML = '';
     
     // Group answers by specific number/value being practiced
-    const grouped = {};
     answers.forEach(answer => {
         const type = answer.exercise.type;
         let groupKey = '';
@@ -112,7 +106,6 @@ function displayExerciseSummary(answers) {
     
     // Create summary cards
     const exerciseEmojis = {
-        'splits': '📦',
         'plus': '➕',
         'minus': '➖',
         'multiply': '✖️',
@@ -121,7 +114,6 @@ function displayExerciseSummary(answers) {
     
     // Sort keys for consistent display
     const sortedKeys = Object.keys(grouped).sort();
-    
     sortedKeys.forEach(groupKey => {
         const stats = grouped[groupKey];
         const percentage = Math.round((stats.correct / stats.total) * 100);

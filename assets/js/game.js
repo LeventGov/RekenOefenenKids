@@ -127,7 +127,6 @@ function displayExercise() {
     currentAnswer = '';
     resetAnswerStyles();
     
-    // Update progress bar
     const progress = ((currentExerciseIndex + 1) / exercises.length) * 100;
     document.getElementById('progressFill').style.width = progress + '%';
     document.getElementById('progressText').textContent = `${currentExerciseIndex + 1}/${exercises.length}`;
@@ -137,7 +136,6 @@ function displayExercise() {
     const answerDisplay = document.getElementById('answerDisplay');
     if (answerDisplay) answerDisplay.textContent = '?';
     
-    // Clear error overlay
     document.getElementById('errorOverlay').classList.add('hidden');
     
     if (exercise.type === 'splits') {
@@ -172,7 +170,6 @@ function displaySplits(exercise) {
     mainText.textContent = exercise.total;
     svg.appendChild(mainText);
     
-    // Left part
     const leftCircle = createSVGElement('circle', {
         cx: '60',
         cy: '200',
@@ -189,7 +186,6 @@ function displaySplits(exercise) {
     leftText.textContent = exercise.part1;
     svg.appendChild(leftText);
     
-    // Right part (input)
     const rightCircle = createSVGElement('circle', {
         cx: '220',
         cy: '200',
@@ -208,7 +204,6 @@ function displaySplits(exercise) {
     svg.appendChild(rightText);
     
     // Lines
-    const line1 = createSVGElement('line', {
         x1: '120',
         y1: '140',
         x2: '80',
@@ -252,7 +247,6 @@ function inputDigit(digit) {
         if (display) display.textContent = currentAnswer || '?';
         
         // For splits, also update the split input
-        const splitInput = document.getElementById('splitInput');
         if (splitInput) splitInput.textContent = currentAnswer || '?';
     }
 }
@@ -264,8 +258,7 @@ function deleteDigit() {
     
     // For splits, also update the split input
     const splitInput = document.getElementById('splitInput');
-    if (splitInput) splitInput.textContent = currentAnswer || '?';
-}
+    
 
 function checkAnswer() {
     const exercise = exercises[currentExerciseIndex];
